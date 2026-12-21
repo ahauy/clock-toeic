@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "packID": "office-basics",
+  "version": 1,
+  "title": "Office basics · 5 câu Part 5",
+  "groups": [
+    {
+      "id": "g01",
+      "part": 5,
+      "questions": [
+        {
+          "id": "q01",
+          "prompt": "All visitors must _____ at the front desk.",
+          "choices": [
+            "register",
+            "registration",
+            "registered",
+            "registering"
+          ],
+          "answer": 0,
+          "explanationVi": "Sau động từ khuyết thiếu must dùng động từ nguyên mẫu register."
+        }
+      ]
+    },
+    {
+      "id": "g02",
+      "part": 5,
+      "questions": [
+        {
+          "id": "q02",
+          "prompt": "The workshop has been postponed _____ Friday.",
+          "choices": [
+            "among",
+            "until",
+            "during",
+            "between"
+          ],
+          "answer": 1,
+          "explanationVi": "Until chỉ mốc thời gian mà hội thảo được dời tới."
+        }
+      ]
+    },
+    {
+      "id": "g03",
+      "part": 5,
+      "questions": [
+        {
+          "id": "q03",
+          "prompt": "The shipping team checked each label _____.",
+          "choices": [
+            "care",
+            "careful",
+            "carefully",
+            "carefulness"
+          ],
+          "answer": 2,
+          "explanationVi": "Carefully là trạng từ bổ nghĩa cho hành động checked."
+        }
+      ]
+    },
+    {
+      "id": "g04",
+      "part": 5,
+      "questions": [
+        {
+          "id": "q04",
+          "prompt": "Please contact Ms. Lee if you have _____ questions.",
+          "choices": [
+            "each",
+            "much",
+            "another",
+            "any"
+          ],
+          "answer": 3,
+          "explanationVi": "Any đi với danh từ số nhiều questions trong mệnh đề điều kiện này."
+        }
+      ]
+    },
+    {
+      "id": "g05",
+      "part": 5,
+      "questions": [
+        {
+          "id": "q05",
+          "prompt": "The new printer is _____ than the old one.",
+          "choices": [
+            "fastest",
+            "faster",
+            "fast",
+            "as fast"
+          ],
+          "answer": 1,
+          "explanationVi": "Than báo hiệu so sánh hơn. Tính từ fast có dạng so sánh hơn là faster."
+        }
+      ]
+    }
+  ]
+}

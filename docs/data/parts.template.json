@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "packID": "parts-template",
+  "version": 1,
+  "title": "Khung nhập liệu 7 Part · cần thay nội dung và bổ sung media",
+  "groups": [
+    {
+      "id": "p1",
+      "part": 1,
+      "audio": "audio/p1.mp3",
+      "images": [
+        "images/p1.jpg"
+      ],
+      "questions": [
+        {
+          "id": "p1q1",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "part": 2,
+      "audio": "audio/p2.mp3",
+      "questions": [
+        {
+          "id": "p2q1",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "part": 3,
+      "audio": "audio/p3.mp3",
+      "questions": [
+        {
+          "id": "p3q1",
+          "prompt": "[Câu hỏi 1]",
+          "choices": [
+            "[Phương án A]",
+            "[Phương án B]",
+            "[Phương án C]",
+            "[Phương án D]"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "p3q2",
+          "prompt": "[Câu hỏi 2]",
+          "choices": [
+            "[Phương án A]",
+            "[Phương án B]",
+            "[Phương án C]",
+            "[Phương án D]"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "p3q3",
+          "prompt": "[Câu hỏi 3]",
+          "choices": [
+            "[Phương án A]",
+            "[Phương án B]",
+            "[Phương án C]",
+            "[Phương án D]"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "part": 4,
+      "audio": "audio/p4.mp3",
+      "questions": [
+        {
+          "id": "p4q1",
+          "prompt": "[Câu hỏi 1]",
+          "choices": [
+            "[Phương án A]",
+            "[Phương án B]",
+            "[Phương án C]",
+            "[Phương án D]"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "p4q2",
+          "prompt": "[Câu hỏi 2]",
+          "choices": [
+            "[Phương án A]",
+            "[Phương án B]",
+            "[Phương án C]",
+            "[Phương án D]"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "p4q3",
+          "prompt": "[Câu hỏi 3]",
+          "choices": [
+            "[Phương án A]",
+            "[Phương án B]",
+            "[Phương án C]",
+            "[Phương án D]"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "p5",
+      "part": 5,
+      "questions": [
+        {
+          "id": "p5q1",
+          "prompt": "[Câu hỏi 1]",
+          "choices": [
+            "[Phương án A]",
+            "[Phương án B]",
+            "[Phương án C]",
+            "[Phương án D]"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "p6",
+      "part": 6,
+      "passages": [
+        "[Đoạn có ô trống (1), (2), (3), (4)]"
+      ],
+      "questions": [
+        {
+          "id": "p6q1",
+          "prompt": "[Câu hỏi 1]",
+          "choices": [
+            "[Phương án A]",
+            "[Phương án B]",
+            "[Phương án C]",
+            "[Phương án D]"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "p6q2",
+          "prompt": "[Câu hỏi 2]",
+          "choices": [
+            "[Phương án A]",
+            "[Phương án B]",
+            "[Phương án C]",
+            "[Phương án D]"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "p6q3",
+          "prompt": "[Câu hỏi 3]",
+          "choices": [
+            "[Phương án A]",
+            "[Phương án B]",
+            "[Phương án C]",
+            "[Phương án D]"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "p6q4",
+          "prompt": "[Câu hỏi 4]",
+          "choices": [
+            "[Phương án A]",
+            "[Phương án B]",
+            "[Phương án C]",
+            "[Phương án D]"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "p7",
+      "part": 7,
+      "passages": [
+        "[Đoạn văn gốc]"
+      ],
+      "questions": [
+        {
+          "id": "p7q1",
+          "prompt": "[Câu hỏi 1]",
+          "choices": [
+            "[Phương án A]",
+            "[Phương án B]",
+            "[Phương án C]",
+            "[Phương án D]"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "p7q2",
+          "prompt": "[Câu hỏi 2]",
+          "choices": [
+            "[Phương án A]",
+            "[Phương án B]",
+            "[Phương án C]",
+            "[Phương án D]"
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  ]
+}
