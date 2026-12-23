@@ -6,15 +6,21 @@
 |---|---|---|
 | ![Đồng hồ và nút đặt báo thức](ui/Home.png) | ![Nhận diện bốn chữ số](ui/Handwriting.png) | ![Câu hỏi và đáp án](ui/Question.png) |
 
-[Đặt báo thức](ui/Editor.png) · [Kho câu hỏi](ui/Library.png)
+[Đặt báo thức](ui/Editor.png) · [Kho câu hỏi](ui/Library.png) · [Xem lời giải](ui/Feedback.png)
 
 ## Điều hướng
 
 Hai tab **Báo thức** và **Kho câu hỏi** dùng nền tối. Mặt đồng hồ hiển thị giờ reo gần nhất hoặc giờ hiện tại nếu chưa đặt. Chạm mặt đồng hồ để chỉnh nhanh, dùng nút **Đặt báo thức** phía dưới để thêm lịch. Khi có phiên đến giờ, ứng dụng ưu tiên phục hồi phiên đó. Màn làm bài dùng nền trắng, chữ đen, ngữ liệu và đáp án cuộn chung một trang.
 
+## Nhạc chuông
+
+Chọn [Đặt báo thức → Nhạc chuông](ui/Tones.png). Chạm tên âm để chọn, chạm nút phát để nghe thử từng âm đi kèm. Quay lại và bấm **Lưu** để áp dụng cho lịch này, cả lượt nhắc và chuông hết giờ. Hủy chỉnh sửa giữ nguyên lịch cũ.
+
+Lịch mới dùng **Bình minh**. Có thể đổi sang **Tiếng chuông**, **Nhịp đập** hoặc âm mặc định của iPhone. Các lịch từ bản cũ giữ âm hệ thống. Khi tắt rồi bật lại lịch, ứng dụng giữ lựa chọn trước đó.
+
 ## Viết giờ
 
-Trong trình đặt báo thức, chọn **Viết giờ** và viết một chữ số vào mỗi ô theo định dạng 24 giờ, ví dụ `06:30`. Có thể vẽ nhiều nét, xóa từng ô hoặc xóa hết. Bộ nhận dạng so khớp hình dạng với các mẫu có sẵn trên máy. Nét vẽ chỉ tồn tại trong lúc mở bảng viết.
+Trong trình đặt báo thức, chọn **Viết giờ** và viết một chữ số vào mỗi ô theo định dạng 24 giờ, ví dụ `06:30`. Kết quả ở phía trên, dấu hỏi đánh dấu ô chưa đọc được. Có thể vẽ nhiều nét, xóa từng ô hoặc xóa hết. Bộ nhận dạng so khớp hình dạng với các mẫu có sẵn trên máy. Nét vẽ chỉ tồn tại trong lúc mở bảng viết.
 
 Kiểm tra giờ nhận diện rồi nhấn **Dùng giờ này**. Nếu đọc sai, viết lại ô đó hoặc chỉnh bằng bộ chọn giờ. Chỉ nút **Lưu** ở trình đặt báo thức mới đăng ký lịch. Hủy bảng viết giữ nguyên giờ trước đó.
 
@@ -23,7 +29,7 @@ Kiểm tra giờ nhận diện rồi nhấn **Dùng giờ này**. Nếu đọc s
 | Màn hình | Thứ tự thông tin | Hành động và phản hồi |
 |---|---|---|
 | Báo thức | Lần reo kế tiếp, giờ, số câu, thời lượng, trạng thái hệ thống | Thêm, sửa, bật/tắt. Xác nhận khi xóa. Chỉ đánh dấu bật sau khi hệ thống nhận lịch |
-| Đặt báo thức | Bộ chọn giờ, 5/10/15, thời gian gợi ý, chỉnh giây, tóm tắt nhắc lại | Đổi số câu cập nhật gợi ý. Nếu người dùng đã sửa X, giữ giá trị và cho chọn Dùng gợi ý. Chặn X không dương |
+| Đặt báo thức | Bộ chọn giờ, 5/10/15 câu, thời gian làm bài, tóm tắt nhắc lại | Mặc định 30 giây mỗi câu. Khi tự nhập thời gian, ứng dụng giữ giá trị đó khi đổi số câu. Nút mũi tên quay lại cạnh số giây khôi phục gợi ý. Chỉ lưu khi thời gian lớn hơn 0 |
 | Kho câu hỏi | Tổng số câu khả dụng, phân bố theo Part, bộ và phiên bản | Nhập từ Tệp, xem trước, xác nhận, báo lỗi. Xóa bộ đang dùng chỉ sau khi phiên kết thúc |
 | Chuông hệ thống | Tiêu đề ngắn, Dừng của iOS, nút phụ Làm bài nếu khả dụng | Mở đúng phiên sau khi mở khóa. Chỉ Dừng thì chưa được tính là qua |
 | Thử thách | Thời gian còn lại, số câu đúng, ngữ liệu, câu hỏi, đáp án | Chọn một lần cho mỗi lượt. Báo đúng/sai kèm chữ, đưa câu sai xuống cuối. Xem lại lời giải sau khi nộp |

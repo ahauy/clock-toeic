@@ -2,8 +2,6 @@ import AVFoundation
 import SwiftUI
 import UIKit
 
-/// Màn hình làm bài buổi sáng: nền trắng tinh, chữ đen lớn dịu mắt dễ tập trung,
-/// cuộn chung toàn bộ ngữ liệu (ảnh/âm thanh/đoạn văn) và các phương án trên cùng một mặt trang.
 struct ChallengeScreen: View {
     let store: WakeStore
     let id: UUID
@@ -65,7 +63,7 @@ struct ChallengeScreen: View {
                                         }
                                     )
 
-                                    VStack(spacing: 12) {
+                                    VStack(spacing: 0) {
                                         ForEach(Array(drawn.question.choices.enumerated()), id: \.offset) { index, text in
                                             let letter = index < Self.letters.count ? Self.letters[index] : "\(index + 1)"
                                             ChallengeChoiceButton(
@@ -111,7 +109,7 @@ struct ChallengeScreen: View {
                     }
                 }
                 .confirmationDialog(
-                    "Hủy phiên và dừng các lượt nhắc?",
+                    store.demo?.id == id ? "Dừng bài làm thử?" : "Hủy phiên và dừng các lượt nhắc?",
                     isPresented: $cancel,
                     titleVisibility: .visible
                 ) {
@@ -215,58 +213,28 @@ struct ChallengeScreen: View {
     }
 }
 
-// MARK: - Minimal Monochrome Subviews
-
 private struct ChallengeTopStatusStrip: View {
     let item: WakeSession
 
-    private var ratio: CGFloat {
-        guard item.count > 0 else { return 0 }
-        return min(1, max(0, CGFloat(item.score) / CGFloat(item.count)))
-    }
-
     var body: some View {
-        VStack(spacing: 12) {
-            HStack(alignment: .firstTextBaseline) {
-                HStack(alignment: .firstTextBaseline, spacing: 6) {
-                    Text("\(item.score)/\(item.count)")
-                        .font(.title3.weight(.bold))
-                        .monospacedDigit()
-                        .foregroundStyle(Color.black)
-                    Text("đã đúng")
-                        .font(.subheadline)
-                        .foregroundStyle(Color.black.opacity(0.55))
-                }
-                .accessibilityElement(children: .combine)
+        HStack {
+            Text("Đúng \(item.score)/\(item.count)")
                 .accessibilityLabel("Đã đúng \(item.score) trên \(item.count) câu")
-
-                Spacer()
-
-                if let end = item.deadline {
-                    Text(timerInterval: min(Date(), end)...end, countsDown: true)
-                        .font(.title3.weight(.bold))
-                        .monospacedDigit()
-                        .foregroundStyle(Color.black)
-                        .multilineTextAlignment(.trailing)
-                        .accessibilityLabel("Thời gian còn lại")
-                }
+                .layoutPriority(1)
+            Spacer()
+            if let end = item.deadline {
+                Text(timerInterval: min(Date(), end)...end, countsDown: true)
+                    .multilineTextAlignment(.trailing)
+                    .accessibilityLabel("Thời gian còn lại")
             }
-            .padding(.horizontal, 22)
-            .padding(.top, 12)
-
-            GeometryReader { proxy in
-                ZStack(alignment: .leading) {
-                    Rectangle()
-                        .fill(Color.black.opacity(0.08))
-                    Rectangle()
-                        .fill(Color.black)
-                        .frame(width: proxy.size.width * ratio)
-                }
-            }
-            .frame(height: 2)
-            .accessibilityHidden(true)
         }
-        .background(Color.white)
+        .font(.headline.monospacedDigit())
+        .padding(.horizontal, 22)
+        .padding(.vertical, 12)
+        .overlay(alignment: .bottom) {
+            ProgressView(value: Double(item.score), total: Double(item.count))
+                .tint(.black).accessibilityHidden(true)
+        }
     }
 }
 
@@ -281,10 +249,9 @@ private struct ChallengeStimulusSection: View {
         let group = drawn.group
 
         VStack(alignment: .leading, spacing: 20) {
-            Text("PART \(group.part)")
-                .font(.caption.weight(.bold))
-                .tracking(2.0)
-                .foregroundStyle(Color.black.opacity(0.5))
+            Text("Part \(group.part)")
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(.secondary)
 
             if let images = group.images, !images.isEmpty {
                 ForEach(images, id: \.self) { path in
@@ -344,19 +311,9 @@ private struct ChallengeStimulusSection: View {
                 VStack(alignment: .leading, spacing: 16) {
                     ForEach(Array(passages.enumerated()), id: \.offset) { _, passage in
                         Text(passage)
-                            .font(.title3)
-                            .lineSpacing(7)
-                            .foregroundStyle(Color.black)
+                            .font(.title3).lineSpacing(6)
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(20)
-                            .background(
-                                RoundedRectangle(cornerRadius: 16)
-                                    .fill(Color(white: 0.965))
-                            )
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 16)
-                                    .strokeBorder(Color.black.opacity(0.08), lineWidth: 1)
-                            )
+                        Divider()
                     }
                 }
             }
@@ -379,39 +336,23 @@ private struct ChallengeChoiceButton: View {
     let action: () -> Void
 
     var body: some View {
+        Divider()
         Button(action: action) {
-            HStack(alignment: .center, spacing: 16) {
+            HStack(alignment: .firstTextBaseline, spacing: 18) {
                 Text(letter)
-                    .font(.headline.weight(.bold))
-                    .foregroundStyle(Color.black)
-                    .frame(width: 40, height: 40)
-                    .background(
-                        Circle()
-                            .fill(Color(white: 0.93))
-                    )
-
+                    .font(.title3.bold())
+                    .frame(minWidth: 26)
                 if text != letter {
                     Text(text)
-                        .font(.title3.weight(.medium))
+                        .font(.title3)
                         .lineSpacing(4)
-                        .foregroundStyle(Color.black)
                         .multilineTextAlignment(.leading)
                 }
-
-                Spacer(minLength: 0)
             }
-            .padding(.horizontal, 18)
-            .padding(.vertical, 16)
-            .frame(maxWidth: .infinity, minHeight: 64)
-            .background(
-                RoundedRectangle(cornerRadius: 16)
-                    .fill(Color.white)
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: 16)
-                    .strokeBorder(Color.black.opacity(0.18), lineWidth: 1.25)
-            )
-            .contentShape(RoundedRectangle(cornerRadius: 16))
+            .padding(.vertical, 14)
+            .padding(.horizontal, 6)
+            .frame(maxWidth: .infinity, minHeight: 64, alignment: .leading)
+            .contentShape(.rect)
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("choice\(index)")
@@ -424,78 +365,31 @@ private struct ChallengeFeedbackView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 22) {
-                HStack(spacing: 8) {
-                    Image(systemName: feedback.correct ? "checkmark" : "arrow.uturn.down")
-                        .font(.caption.weight(.bold))
-                    Text(feedback.correct ? "CHÍNH XÁC" : "LẶP LẠI Ở CUỐI BÀI")
-                        .font(.caption.weight(.bold))
-                        .tracking(1.4)
-                }
-                .padding(.horizontal, 12)
-                .padding(.vertical, 7)
-                .foregroundStyle(feedback.correct ? Color.white : Color.black)
-                .background(
-                    Capsule()
-                        .fill(feedback.correct ? Color.black : Color.white)
-                )
-                .overlay(
-                    Capsule()
-                        .strokeBorder(Color.black, lineWidth: 1.25)
-                )
-
+            VStack(alignment: .leading, spacing: 20) {
+                Label(feedback.correct ? "Đúng" : "Chưa đúng · Sẽ hỏi lại",
+                      systemImage: feedback.correct ? "checkmark" : "arrow.uturn.backward")
+                    .font(.headline)
                 if let prompt = feedback.prompt {
-                    Text(prompt)
-                        .font(.body)
-                        .lineSpacing(4)
-                        .foregroundStyle(Color.black.opacity(0.58))
+                    Text(prompt).font(.title3).lineSpacing(4)
                 }
-
+                Divider()
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("Đáp án đúng")
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(Color.black.opacity(0.5))
+                    Text("Đáp án đúng").font(.subheadline).foregroundStyle(.secondary)
                     Text(feedback.answerText == feedback.answerLetter
                          ? feedback.answerLetter
                          : "\(feedback.answerLetter). \(feedback.answerText)")
-                        .font(.title.weight(.bold))
-                        .foregroundStyle(Color.black)
+                        .font(.title2.bold())
                 }
-
                 if let detail = feedback.detail {
-                    Text(detail)
-                        .font(.title3)
-                        .lineSpacing(6)
-                        .foregroundStyle(Color.black.opacity(0.88))
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(18)
-                        .background(
-                            RoundedRectangle(cornerRadius: 16)
-                                .fill(Color(white: 0.965))
-                        )
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 16)
-                                .strokeBorder(Color.black.opacity(0.08), lineWidth: 1)
-                        )
+                    Text(detail).font(.title3).lineSpacing(5)
                 }
-
-                Button(action: onContinue) {
-                    Text("Tiếp tục")
-                        .font(.title3.weight(.semibold))
-                        .foregroundStyle(Color.white)
-                        .frame(maxWidth: .infinity, minHeight: 56)
-                        .background(
-                            RoundedRectangle(cornerRadius: 16)
-                                .fill(Color.black)
-                        )
-                }
-                .buttonStyle(.plain)
-                .padding(.top, 6)
-                .accessibilityIdentifier("continueQuiz")
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 24)
-            .padding(.vertical, 28)
+            .padding(22)
+        }
+        .safeAreaInset(edge: .bottom) {
+            QuizAction(title: "Tiếp tục", action: onContinue)
+                .accessibilityIdentifier("continueQuiz")
         }
     }
 }
@@ -508,66 +402,42 @@ private struct ChallengeResultView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 24) {
-                Text(done ? "HOÀN TẤT NHIỆM VỤ" : "HẾT THỜI GIAN")
-                    .font(.caption.weight(.bold))
-                    .tracking(2.0)
-                    .foregroundStyle(Color.black.opacity(0.5))
-                    .padding(.top, 36)
-
-                Text("\(item.score)/\(item.count)")
-                    .font(.system(size: 64, weight: .bold, design: .default))
-                    .monospacedDigit()
-                    .foregroundStyle(Color.black)
-                    .accessibilityLabel("Đã đúng \(item.score) trên \(item.count) câu")
-
-                Text(done ? "Hoàn thành!" : "Đã hết giờ")
-                    .font(.largeTitle.weight(.bold))
-                    .foregroundStyle(Color.black)
-
-                Text(
-                    done
-                        ? "Bạn đã trả lời đúng toàn bộ \(item.count) câu của phiên này."
-                        : "Tiến độ \(item.score)/\(item.count) câu được giữ nguyên. Bấm bên dưới để cộng thêm thời gian và làm tiếp."
-                )
-                .font(.title3)
-                .lineSpacing(5)
-                .foregroundStyle(Color.black.opacity(0.68))
-
+            VStack(alignment: .leading, spacing: 18) {
+                Text(done ? "Hoàn thành" : "Đã hết giờ")
+                    .font(.largeTitle.bold())
+                Text(done ? "Đúng \(item.count)/\(item.count) câu" : "Còn \(item.count - item.score) câu. Tiến độ của bạn đã được giữ lại.")
+                    .font(.title2).monospacedDigit()
                 if done, let lastExplanation {
-                    Text(lastExplanation)
-                        .font(.body)
-                        .lineSpacing(5)
-                        .foregroundStyle(Color.black.opacity(0.82))
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(18)
-                        .background(
-                            RoundedRectangle(cornerRadius: 16)
-                                .fill(Color(white: 0.965))
-                        )
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 16)
-                                .strokeBorder(Color.black.opacity(0.08), lineWidth: 1)
-                        )
+                    Divider()
+                    Text("Giải thích câu cuối").font(.headline)
+                    Text(lastExplanation).font(.title3).lineSpacing(5)
                 }
-
-                Button(action: onPrimaryAction) {
-                    Text(done ? "Xong" : "Thêm \(item.seconds) giây")
-                        .font(.title3.weight(.semibold))
-                        .foregroundStyle(Color.white)
-                        .frame(maxWidth: .infinity, minHeight: 56)
-                        .background(
-                            RoundedRectangle(cornerRadius: 16)
-                                .fill(Color.black)
-                        )
-                }
-                .buttonStyle(.plain)
-                .padding(.top, 8)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 24)
-            .padding(.bottom, 36)
+            .padding(22)
         }
+        .safeAreaInset(edge: .bottom) {
+            QuizAction(title: done ? "Xong" : "Thêm \(item.seconds) giây", action: onPrimaryAction)
+        }
+    }
+}
+
+private struct QuizAction: View {
+    let title: String
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Text(title)
+                .font(.headline)
+                .foregroundStyle(.white)
+                .frame(maxWidth: .infinity, minHeight: 54)
+                .background(.black, in: .capsule)
+        }
+        .buttonStyle(.plain)
+        .padding(.horizontal, 22)
+        .padding(.vertical, 12)
+        .background(.white)
     }
 }
 

@@ -3,6 +3,21 @@ import Testing
 @testable import ClockTOEIC
 
 struct WakeTests {
+    @Test func toneSurvivesStorageAndOlderPayloads() throws {
+        let plan = WakeSession(at: origin, count: 5, seconds: 60, tone: .pulse)
+        let data = try JSONEncoder().encode(plan)
+        let decoded = try JSONDecoder().decode(WakeSession.self, from: data)
+        #expect(decoded.tone == .pulse)
+        var payload = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        for id in [nil, "removedTone"] as [String?] {
+            payload["toneID"] = id
+            let legacy = try JSONSerialization.data(withJSONObject: payload)
+            let restored = try JSONDecoder().decode(WakeSession.self, from: legacy)
+            #expect(restored.tone == .system)
+            #expect(restored.registration == plan.registration)
+        }
+    }
+
     let origin = Date(timeIntervalSince1970: 1_800_000_000)
     var session: WakeSession { WakeSession(at: origin, count: 5, seconds: 60) }
     var deck: [DrawnQuestion] {

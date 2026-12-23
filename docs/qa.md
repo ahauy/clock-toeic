@@ -12,6 +12,8 @@ Xem [bằng chứng kiểm thử hiện có](status.md). Kiểm tra schema tài 
 
 ## Báo thức trên thiết bị
 
+Kiểm tra âm trên iPhone khóa màn hình. Nghe thử từng âm đi kèm, chọn và lưu rồi so với lúc báo thức reo. Kiểm tra lại sau khi tắt/bật lịch, khi báo lại và lúc hết giờ. Thử hủy thay đổi, đổi sang âm hệ thống và nâng cấp từ lịch cũ. Ghi rõ nếu chỉ nghe âm mặc định, âm bị ngắt hoặc không lặp. Kiểm tra nghe thử dừng khi rời màn, khóa máy hay tháo tai nghe.
+
 | ID | Thao tác | Kỳ vọng |
 |---|---|---|
 | A01 | Lần đầu từ chối quyền, lưu lại, sau đó cấp trong Cài đặt và thử lại | Trước khi cấp không báo thành công. Sau cấp có đúng một ID chính, reo đúng lịch |

@@ -75,7 +75,7 @@ final class WakeStore {
               matching(alarm.id) != nil, scheduling.insert(alarm.id).inserted else { return }
         defer { scheduling.remove(alarm.id) }
         do {
-            try await scheduler.install(alarm, sessionID: item.id)
+            try await scheduler.install(alarm, sessionID: item.id, tone: item.tone)
             if matching(alarm.id) == nil { retire(alarm.id); return }
             needsRepair.remove(item.id)
             log.info("Đã đặt \(alarm.kind.rawValue, privacy: .public) • \(alarm.fireAt, privacy: .public)")

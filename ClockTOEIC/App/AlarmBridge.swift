@@ -1,4 +1,5 @@
 import AlarmKit
+import ActivityKit
 import AppIntents
 import SwiftUI
 
@@ -38,7 +39,7 @@ struct OpenWake: LiveActivityIntent {
 @MainActor
 protocol WakeScheduler {
     func authorize() async throws -> Bool
-    func install(_ alarm: WakeSession.Registration, sessionID: UUID) async throws
+    func install(_ alarm: WakeSession.Registration, sessionID: UUID, tone: AlarmTone) async throws
     func retire(_ id: UUID) throws
 }
 
@@ -50,7 +51,7 @@ struct AlarmBridge: WakeScheduler {
         try await AlarmManager.shared.requestAuthorization() == .authorized
     }
 
-    func install(_ alarm: WakeSession.Registration, sessionID: UUID) async throws {
+    func install(_ alarm: WakeSession.Registration, sessionID: UUID, tone: AlarmTone) async throws {
         let isEnd = alarm.kind == .deadline
         let button = AlarmButton(text: isEnd ? "Thêm thời gian" : "Làm bài",
                                  textColor: .white, systemImageName: isEnd ? "timer" : "book.fill")
@@ -61,12 +62,25 @@ struct AlarmBridge: WakeScheduler {
                                          metadata: WakeMetadata(), tintColor: Color.teal)
         _ = try await AlarmManager.shared.schedule(id: alarm.id, configuration: .alarm(
             schedule: .fixed(alarm.fireAt), attributes: attributes,
-            stopIntent: StopWake(alarm.id), secondaryIntent: OpenWake(sessionID, alarm.id)))
+            stopIntent: StopWake(alarm.id), secondaryIntent: OpenWake(sessionID, alarm.id),
+            sound: tone.alertSound))
     }
 
     func retire(_ id: UUID) throws {
         guard let alarm = try Self.manager.alarms.first(where: { $0.id == id }) else { return }
         if alarm.state == .alerting { try Self.manager.stop(id: id) }
         else { try Self.manager.cancel(id: id) }
+    }
+}
+
+extension AlarmTone {
+    var audioURL: URL? {
+        guard self != .system else { return nil }
+        return Bundle.main.url(forResource: rawValue, withExtension: "wav")
+    }
+
+    var alertSound: AlertConfiguration.AlertSound {
+        guard let audioURL else { return .default }
+        return .named(audioURL.lastPathComponent)
     }
 }

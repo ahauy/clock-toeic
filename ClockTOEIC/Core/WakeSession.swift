@@ -1,5 +1,12 @@
 import Foundation
 
+enum AlarmTone: String, CaseIterable, Sendable {
+    case system
+    case dawn = "Dawn"
+    case bells = "Bells"
+    case pulse = "Pulse"
+}
+
 struct WakeSession: Identifiable, Codable, Sendable {
     enum Phase: String, Codable, Sendable {
         case armed, waiting, solving, overtime, completed, cancelled, missed, disabled
@@ -21,6 +28,9 @@ struct WakeSession: Identifiable, Codable, Sendable {
     let scheduledAt: Date
     let count: Int
     let seconds: Int
+    // Older payloads have no tone. Unknown filenames must not block session recovery.
+    private let toneID: String?
+    var tone: AlarmTone { toneID.flatMap(AlarmTone.init(rawValue:)) ?? .system }
     private(set) var phase: Phase
     private(set) var registration: Registration?
     private(set) var retries = 0
@@ -38,13 +48,18 @@ struct WakeSession: Identifiable, Codable, Sendable {
     var enabled: Bool { pendingStart || inChallenge }
     static let sizes = [5, 10, 15]
 
-    init(id: UUID = UUID(), at date: Date, count: Int, seconds: Int) {
+    init(id: UUID = UUID(), at date: Date, count: Int, seconds: Int, tone: AlarmTone = .dawn) {
         self.id = id
         self.scheduledAt = date
         self.count = count
         self.seconds = seconds
+        self.toneID = tone.rawValue
         self.phase = .armed
         self.registration = Registration(.main, at: date)
+    }
+
+    func rearmed(at date: Date) -> WakeSession {
+        WakeSession(id: id, at: date, count: count, seconds: seconds, tone: tone)
     }
 
     mutating func stop(alarmID: UUID, now: Date) {

@@ -10,15 +10,41 @@ struct WriteTime: View {
         return Calendar.current.date(bySettingHour: h, minute: m, second: 0, of: .now)
     }
 
+    private var readout: String {
+        let values = digits.enumerated().map { i, digit in
+            digit.map(String.init) ?? (cells[i].isEmpty ? "–" : "?")
+        }
+        return values[0] + values[1] + ":" + values[2] + values[3]
+    }
+
+    private var hint: String {
+        if let i = cells.indices.first(where: { !cells[$0].isEmpty && digits[$0] == nil }) {
+            return "Chưa đọc được ô thứ \(i + 1). Hãy viết lại."
+        }
+        if digits.allSatisfy({ $0 != nil }) {
+            return result == nil ? "Giờ phải từ 00:00 đến 23:59." : "Kiểm tra giờ trước khi dùng."
+        }
+        return "Mỗi ô một số, theo giờ 24 giờ."
+    }
+
     var body: some View {
         NavigationStack {
-            VStack(spacing: 22) {
+            VStack(spacing: 16) {
                 Spacer(minLength: 0)
-                Text("Viết mỗi ô một chữ số theo giờ 24 giờ.")
-                    .font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.center)
-                HStack(spacing: 6) {
+                Text(readout)
+                    .font(.system(size: 78, weight: .medium, design: .rounded))
+                    .monospacedDigit().lineLimit(1).minimumScaleFactor(0.45)
+                    .foregroundStyle(cells.allSatisfy(\.isEmpty) ? .secondary : .primary)
+                    .accessibilityIdentifier("recognizedTime")
+                Text(hint)
+                    .font(.callout).multilineTextAlignment(.center)
+                    .foregroundStyle(.secondary)
+                Spacer(minLength: 0)
+                HStack(spacing: 8) {
                     ForEach(0..<4) { i in
-                        if i == 2 { Text(":").font(.largeTitle.bold()).padding(.bottom, 44) }
+                        if i == 2 {
+                            Text(":").font(.title.bold()).padding(.bottom, 44).accessibilityHidden(true)
+                        }
                         VStack(spacing: 0) {
                             DigitPad(strokes: $cells[i], digit: $digits[i])
                                 .accessibilityElement(children: .ignore)
@@ -31,26 +57,21 @@ struct WriteTime: View {
                             } label: {
                                 Image(systemName: "eraser").frame(maxWidth: .infinity, minHeight: 44)
                             }
-                            .disabled(cells[i].isEmpty)
                             .accessibilityLabel("Xóa chữ số thứ \(i + 1)")
+                            .disabled(cells[i].isEmpty)
+                            .opacity(cells[i].isEmpty ? 0 : 1)
                         }
                     }
                 }
-                if let result {
-                    Text(result.clockDigits)
-                        .font(.system(size: 54, weight: .medium, design: .rounded)).monospacedDigit()
-                        .accessibilityIdentifier("recognizedTime")
-                } else {
-                    Text(digits.allSatisfy { $0 != nil } ? "Giờ không hợp lệ. Hãy viết từ 00:00 đến 23:59." :
-                            "Ví dụ  0 6 : 3 0").foregroundStyle(.secondary)
-                }
-                Spacer(minLength: 0)
                 Button {
-                    if let result { time = result; dismiss() }
+                    guard let result else { return }
+                    time = result
+                    dismiss()
                 } label: {
                     Text("Dùng giờ này").font(.headline).frame(maxWidth: .infinity, minHeight: 54)
                         .foregroundStyle(.black).background(.white, in: .capsule)
-                }.disabled(result == nil).opacity(result == nil ? 0.35 : 1)
+                }
+                .disabled(result == nil).opacity(result == nil ? 0.4 : 1)
             }
             .padding(20)
             .navigationTitle("Viết giờ").navigationBarTitleDisplayMode(.inline)
@@ -61,6 +82,7 @@ struct WriteTime: View {
                         cells = Array(repeating: [], count: 4)
                         digits = Array(repeating: nil, count: 4)
                     }
+                    .disabled(cells.allSatisfy(\.isEmpty))
                 }
             }
         }
@@ -90,11 +112,6 @@ private struct DigitPad: View {
         .frame(minHeight: 70, maxHeight: 132)
         .background(.white.opacity(0.09), in: .rect(cornerRadius: 16))
         .clipShape(.rect(cornerRadius: 16))
-        .overlay(alignment: .topTrailing) {
-            if !strokes.isEmpty {
-                Text(digit.map(String.init) ?? "?").font(.caption.bold()).padding(6)
-            }
-        }
         .contentShape(.rect)
         .gesture(DragGesture(minimumDistance: 0)
             .onChanged { value in

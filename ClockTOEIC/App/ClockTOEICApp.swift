@@ -120,8 +120,7 @@ private struct AlarmList: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
-                    Button("Thử 5 câu", systemImage: "play.fill") { store.preview() }
-                        .labelStyle(.titleAndIcon)
+                    Button("Thử 5 câu") { store.preview() }
                         .font(.subheadline.weight(.medium))
                         .accessibilityIdentifier("preview")
                 }
@@ -132,9 +131,9 @@ private struct AlarmList: View {
                         .font(.headline).frame(maxWidth: .infinity, minHeight: 56)
                         .foregroundStyle(.black).background(.white, in: .capsule)
                 }
-                .padding(.horizontal, 24).padding(.vertical, 12)
-                .background(.black)
                 .accessibilityIdentifier("addAlarm")
+                .padding(.horizontal, 24).padding(.vertical, 12)
+                .background(.black, ignoresSafeAreaEdges: [])
             }
             .confirmationDialog("Xóa báo thức và dừng mọi lượt nhắc của phiên này?",
                                 isPresented: Binding(get: { deletion != nil }, set: { if !$0 { deletion = nil } }),
@@ -155,7 +154,7 @@ private struct AlarmList: View {
                     else { edit = item }
                 } label: {
                     VStack(alignment: .leading, spacing: 3) {
-                        Text(item.scheduledAt, format: .dateTime.hour().minute())
+                        Text(item.scheduledAt.clockDigits)
                             .font(.system(.largeTitle, design: .rounded, weight: .medium))
                         Text("\(item.count) câu · \(item.seconds) giây")
                             .font(.subheadline)
@@ -165,9 +164,9 @@ private struct AlarmList: View {
                 }
                 .buttonStyle(.plain)
                 Spacer()
-                Toggle("Bật báo thức", isOn: Binding(get: { item.enabled && !problem }, set: { on in
+                Toggle("Báo thức lúc \(item.scheduledAt.clockDigits)", isOn: Binding(get: { item.enabled && !problem }, set: { on in
                     if on {
-                        Task { _ = await store.save(WakeSession(id: item.id, at: nextTime(item.scheduledAt), count: item.count, seconds: item.seconds)) }
+                        Task { _ = await store.save(item.rearmed(at: nextTime(item.scheduledAt))) }
                     } else { store.finish(item.id, disable: true) }
                 })).tint(.gray).labelsHidden().disabled(store.saving || due || problem)
             }
@@ -213,10 +212,8 @@ private struct WakeDial: View {
                     DialMarks(minute: Calendar.current.component(.minute, from: time))
                         .accessibilityHidden(true)
                     VStack(spacing: 12) {
-                        Image(systemName: scheduled == nil ? "clock" : "alarm.fill")
-                            .font(.title2).accessibilityHidden(true)
-                        Text(scheduled == nil ? "BÂY GIỜ" : "LẦN REO TIẾP THEO")
-                            .font(.caption.bold()).tracking(1.5).foregroundStyle(.secondary)
+                        Text(scheduled == nil ? "Bây giờ" : "Báo thức tiếp theo")
+                            .font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
                         Text(time.clockDigits)
                             .font(.system(size: 86, weight: .medium, design: .rounded))
                             .monospacedDigit().tracking(-3).minimumScaleFactor(0.4).lineLimit(1)
@@ -237,7 +234,7 @@ private struct WakeDial: View {
                         }
                     } else { Text("Mở thử thách") }
                 } else {
-                    Text("Chưa có báo thức").foregroundStyle(.secondary)
+                    Text("Chưa đặt báo thức").foregroundStyle(.secondary)
                 }
             }
             .frame(maxWidth: .infinity)
@@ -281,11 +278,14 @@ private struct AlarmEditor: View {
     @State private var seconds: String
     @State private var customized: Bool
     @State private var writing = false
+    @State private var tone: AlarmTone
+    @FocusState private var editingDuration: Bool
 
     init(store: WakeStore, initial: WakeSession) {
         self.store = store
         self.initial = initial
         _time = State(initialValue: initial.scheduledAt)
+        _tone = State(initialValue: initial.tone)
         _count = State(initialValue: initial.count)
         _seconds = State(initialValue: String(initial.seconds))
         _customized = State(initialValue: initial.seconds != initial.count * 30)
@@ -294,44 +294,74 @@ private struct AlarmEditor: View {
     var body: some View {
         NavigationStack {
             Form {
-                DatePicker("Giờ reo", selection: $time, displayedComponents: .hourAndMinute)
-                    .datePickerStyle(.wheel).labelsHidden().frame(maxWidth: .infinity)
-                Button("Viết giờ", systemImage: "pencil.and.scribble") { writing = true }
-                    .accessibilityIdentifier("writeTime")
-                    .sheet(isPresented: $writing) { WriteTime(time: $time) }
-                Section("Thử thách") {
+                Section {
+                    DatePicker("Giờ reo", selection: $time, displayedComponents: .hourAndMinute)
+                        .datePickerStyle(.wheel).labelsHidden().frame(maxWidth: .infinity)
+                    Button("Viết giờ", systemImage: "pencil.and.scribble") { writing = true }
+                        .accessibilityIdentifier("writeTime")
+                        .sheet(isPresented: $writing) { WriteTime(time: $time) }
+                    NavigationLink {
+                        AlarmTonePicker(selection: $tone)
+                    } label: {
+                        LabeledContent("Nhạc chuông", value: tone.title)
+                    }
+                    .accessibilityIdentifier("alarmTone")
+                } footer: {
+                    let next = nextTime(time)
+                    Text("Báo một lần lúc \(next.clockDigits) · \(next.formatted(.dateTime.weekday(.wide).day().month()))")
+                }
+                Section {
                     Picker("Số câu", selection: $count) {
                         ForEach(WakeSession.sizes, id: \.self) { n in Text("\(n) câu").tag(n) }
                     }
                     .pickerStyle(.segmented)
                     .onChange(of: count) { if !customized { seconds = String(count * 30) } }
                     HStack {
-                        Text("Thời gian (giây)")
+                        Text("Thời gian")
                         TextField("Giây", text: Binding(get: { seconds }, set: {
                             seconds = String($0.filter(\.isNumber).prefix(5))
                             customized = true
                         }))
                         .keyboardType(.numberPad).multilineTextAlignment(.trailing)
+                        .frame(minWidth: 64)
+                        .focused($editingDuration)
+                        .accessibilityLabel("Thời gian làm bài, giây")
                         .accessibilityIdentifier("duration")
+                        Text("giây").foregroundStyle(.secondary)
+                        if customized {
+                            Button {
+                                seconds = String(count * 30)
+                                customized = false
+                            } label: {
+                                Image(systemName: "arrow.counterclockwise")
+                                    .frame(minWidth: 44, minHeight: 44)
+                            }
+                            .buttonStyle(.borderless)
+                            .accessibilityLabel("Dùng gợi ý · \(count * 30) giây")
+                        }
                     }
-                    Button("Dùng gợi ý · \(count * 30) giây") {
-                        customized = false
-                        seconds = String(count * 30)
-                    }
-                }
-                Section {
-                    Label(nextTime(time).formatted(.dateTime.weekday(.wide).day().month().hour().minute()), systemImage: "calendar")
+                } header: {
+                    Text("Thử thách")
                 } footer: {
-                    Text("Báo một lần. Nếu bạn dừng chuông mà chưa mở bài, ứng dụng sẽ nhắc sau 30 giây, tối đa 10 lần. Hết giờ làm bài, bấm Thêm thời gian để tiếp tục.")
+                    if (Int(seconds) ?? 0) <= 0 {
+                        Text("Nhập thời gian lớn hơn 0 giây.")
+                    } else {
+                        Text("Nếu bạn dừng chuông mà chưa mở bài, ứng dụng sẽ nhắc lại sau 30 giây, tối đa 10 lần.")
+                    }
                 }
             }
+            .scrollDismissesKeyboard(.interactively)
             .navigationTitle("Đặt báo thức").navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItemGroup(placement: .keyboard) {
+                    Spacer()
+                    Button("Xong") { editingDuration = false }
+                }
                 ToolbarItem(placement: .cancellationAction) { Button("Hủy") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Lưu") {
                         guard let x = Int(seconds), x > 0 else { return }
-                        let new = WakeSession(id: initial.id, at: nextTime(time), count: count, seconds: x)
+                        let new = WakeSession(id: initial.id, at: nextTime(time), count: count, seconds: x, tone: tone)
                         Task { if await store.save(new) { dismiss() } }
                     }
                     .disabled(store.saving || (Int(seconds) ?? 0) <= 0)
