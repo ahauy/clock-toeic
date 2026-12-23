@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "packID": "seven-parts-demo",
+  "version": 1,
+  "title": "A day at work · 7 Part",
+  "groups": [
+    {
+      "part": 1,
+      "audio": "audio/p1.m4a",
+      "transcript": "A. A bicycle is leaning against a wall. B. A clock is hanging on the wall. C. A man is opening a door. D. Some people are sitting at a table.",
+      "images": [
+        "images/clock.png"
+      ],
+      "id": "g1",
+      "questions": [
+        {
+          "id": "p1q1",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "answer": 1,
+          "explanationVi": "Hình có một chiếc đồng hồ treo trên tường."
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "audio": "audio/p2.m4a",
+      "transcript": "When will the shipment arrive? A. By train. B. It is my invoice. C. Tomorrow morning.",
+      "id": "g2",
+      "questions": [
+        {
+          "id": "p2q1",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ],
+          "answer": 2,
+          "explanationVi": "Câu hỏi When cần câu trả lời về thời gian."
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "audio": "audio/p3.m4a",
+      "transcript": "Excuse me, where will we meet the new clients? The main conference room is being painted, so I booked room two on the third floor. Great, I'll bring the samples.",
+      "id": "g3",
+      "questions": [
+        {
+          "id": "p3q1",
+          "prompt": "Where will the meeting take place?",
+          "choices": [
+            "In room two",
+            "In the lobby",
+            "In the cafeteria",
+            "In the main conference room"
+          ],
+          "answer": 0,
+          "explanationVi": "Người nói đã đặt phòng số hai."
+        },
+        {
+          "id": "p3q2",
+          "prompt": "What will the first speaker bring?",
+          "choices": [
+            "Chairs",
+            "Paint",
+            "Samples",
+            "Reports"
+          ],
+          "answer": 2,
+          "explanationVi": "Người nói sẽ mang theo các sản phẩm mẫu."
+        }
+      ]
+    },
+    {
+      "part": 4,
+      "audio": "audio/p4.m4a",
+      "transcript": "Attention passengers. The train to Brighton will leave from platform six at ten thirty, fifteen minutes later than scheduled. We apologize for the delay.",
+      "id": "g4",
+      "questions": [
+        {
+          "id": "p4q1",
+          "prompt": "Who is the announcement for?",
+          "choices": [
+            "Office managers",
+            "Train passengers",
+            "Hotel guests",
+            "Drivers"
+          ],
+          "answer": 1,
+          "explanationVi": "Thông báo hướng đến hành khách đi tàu."
+        },
+        {
+          "id": "p4q2",
+          "prompt": "When will the train leave?",
+          "choices": [
+            "9:30",
+            "10:15",
+            "10:45",
+            "10:30"
+          ],
+          "answer": 3,
+          "explanationVi": "Giờ khởi hành mới là 10:30."
+        }
+      ]
+    },
+    {
+      "part": 5,
+      "id": "g5",
+      "questions": [
+        {
+          "id": "p5q1",
+          "prompt": "Please _____ the completed form to the clerk.",
+          "choices": [
+            "returned",
+            "return",
+            "returning",
+            "returns"
+          ],
+          "answer": 1,
+          "explanationVi": "Sau please dùng động từ nguyên mẫu."
+        }
+      ]
+    },
+    {
+      "part": 6,
+      "passages": [
+        "Thank you for your order. Your package will (1) _____ our warehouse on Monday. We will send a tracking number (2) _____ email."
+      ],
+      "id": "g6",
+      "questions": [
+        {
+          "id": "p6q1",
+          "prompt": "(1)",
+          "choices": [
+            "leave",
+            "leaves",
+            "leaving",
+            "left"
+          ],
+          "answer": 0,
+          "explanationVi": "Sau will dùng động từ nguyên mẫu."
+        },
+        {
+          "id": "p6q2",
+          "prompt": "(2)",
+          "choices": [
+            "into",
+            "between",
+            "by",
+            "over"
+          ],
+          "answer": 2,
+          "explanationVi": "By email là qua thư điện tử."
+        }
+      ]
+    },
+    {
+      "part": 7,
+      "passages": [
+        "Memo • Staff library\\n\\nOn May 12 the staff library will close at noon for carpet cleaning. Please return books to the box in the lobby. Normal hours resume the following morning."
+      ],
+      "id": "g7",
+      "questions": [
+        {
+          "id": "p7q1",
+          "prompt": "Where should books be returned on May 12?",
+          "choices": [
+            "At the main desk",
+            "In the lobby",
+            "In the mailroom",
+            "In the cafeteria"
+          ],
+          "answer": 1,
+          "explanationVi": "Hãy bỏ sách vào hộp ở sảnh."
+        }
+      ]
+    }
+  ]
+}

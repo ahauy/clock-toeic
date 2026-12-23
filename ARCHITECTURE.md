@@ -1,10 +1,10 @@
-# Kiến trúc iOS dự kiến
+# Kiến trúc iOS
 
 [Trang đầu](README.md) · [Vòng đời phiên](docs/alarm.md) · [Quyết định](docs/decisions.md)
 
 ## Bối cảnh và ranh giới
 
-Một ứng dụng SwiftUI chạy trên iPhone. Người dùng chọn dữ liệu trong Tệp và tương tác với chuông trên màn hình khóa. iOS quản lý báo thức. Chỉ ứng dụng chấm câu trả lời. Mọi tên dưới đây biểu thị thành phần dự kiến.
+Một ứng dụng SwiftUI chạy trên iPhone. Người dùng chọn dữ liệu trong Tệp và tương tác với chuông trên màn hình khóa. iOS quản lý báo thức. Chỉ ứng dụng chấm câu trả lời. Bản đồ dưới đây dùng tên vai trò theo thiết kế. Xem bảng đối chiếu với mã thực tế ngay bên dưới.
 
 ```mermaid
 flowchart LR
@@ -26,7 +26,19 @@ flowchart LR
     UI --> Audio
 ```
 
-## Bản đồ mã nguồn dự kiến
+## Mã nguồn hiện tại
+
+| Thư mục | Điểm vào và trách nhiệm |
+|---|---|
+| [App](ClockTOEIC/App) | ClockTOEICApp và ChallengeScreen hiển thị giao diện. WakeStore điều phối trên MainActor. AlarmBridge triển khai WakeScheduler và hai LiveActivityIntent |
+| [Core](ClockTOEIC/Core) | WakeSession giữ trạng thái, thứ tự chờ, thời hạn và ID báo. SessionStorage lưu một bản ghi SwiftData có payload Codable cho mỗi phiên |
+| [Bank](ClockTOEIC/Bank) | BankValidator kiểm tra đầu vào, BankEngine chọn tổ hợp nhóm đúng N |
+| [Library](ClockTOEIC/Library) | LibraryImporter kiểm tra media. LibraryStore giữ chỉ mục JSON và thư mục phiên bản trong Application Support |
+| [Resources](ClockTOEIC/Resources) | Bộ câu hỏi cài sẵn và biểu tượng ứng dụng |
+
+Bản thử dùng ID đăng ký mới cho từng lượt để loại bỏ kết quả trả muộn và dùng turn để chống nộp trùng. Các mục AlarmRule, AlarmRegistration và ChallengeSnapshot trong thiết kế dưới đây được gộp trong WakeSession. Không có bảng ProcessedEvent riêng. Khi khởi động lại, ứng dụng so ID hệ thống với bản ghi đã lưu. Việc nhắc lại còn phụ thuộc vào khả năng chạy intent trên thiết bị khóa. Không có đồng hồ nền riêng.
+
+## Phân chia vai trò trong thiết kế
 
 | Vùng | Trách nhiệm | Phụ thuộc được phép |
 |---|---|---|

@@ -1,0 +1,55 @@
+name: ClockTOEIC
+options:
+  deploymentTarget:
+    iOS: "26.2"
+  createIntermediateGroups: true
+  developmentLanguage: vi
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    CODE_SIGN_STYLE: Automatic
+    TARGETED_DEVICE_FAMILY: "1"
+    GENERATE_INFOPLIST_FILE: YES
+    CURRENT_PROJECT_VERSION: 1
+    MARKETING_VERSION: 0.1.0
+targets:
+  ClockTOEIC:
+    type: application
+    platform: iOS
+    sources: [ClockTOEIC]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: vn.clocktoeic.personal.wake
+        TARGETED_DEVICE_FAMILY: "1"
+        INFOPLIST_KEY_CFBundleDisplayName: Clock TOEIC
+        INFOPLIST_FILE: ClockTOEIC/App/Info.plist
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  ClockTOEICTests:
+    platform: iOS
+    type: bundle.unit-test
+    sources: [ClockTOEICTests]
+    dependencies:
+      - target: ClockTOEIC
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: vn.clocktoeic.personal.tests
+  ClockTOEICUITests:
+    platform: iOS
+    type: bundle.ui-testing
+    sources: [ClockTOEICUITests]
+    dependencies:
+      - target: ClockTOEIC
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: vn.clocktoeic.personal.uitests
+      TEST_TARGET_NAME: ClockTOEIC
+schemes:
+  ClockTOEIC:
+    build:
+      targets:
+        ClockTOEIC: all
+    test:
+      targets:
+        - ClockTOEICTests
+        - ClockTOEICUITests

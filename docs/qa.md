@@ -2,7 +2,7 @@
 
 [Trang đầu](../README.md) · [Yêu cầu](product.md) · [Biên bản máy thật](device-run.md)
 
-**Trạng thái ban đầu của toàn bộ ca là Chưa chạy.** Kiểm tra schema tài liệu không thay thế kiểm thử trong ứng dụng. Các kỳ vọng dựa trên P1–P6 cần điều chỉnh nếu chủ dự án thay đổi mặc định.
+Xem [bằng chứng kiểm thử hiện có](status.md). Kiểm tra schema tài liệu không thay thế kiểm thử trong ứng dụng. Các kỳ vọng dựa trên P1–P6 cần điều chỉnh nếu chủ dự án thay đổi mặc định.
 
 ## Chuẩn bị
 

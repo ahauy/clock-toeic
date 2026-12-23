@@ -1,6 +1,6 @@
 # Đặc tả sản phẩm
 
-[Trang đầu](../README.md) · [Nguồn yêu cầu](../answer.txt) · [Ca nghiệm thu](qa.md)
+[Trang đầu](../README.md) · [Ca nghiệm thu](qa.md)
 
 ## Người dùng và phạm vi
 

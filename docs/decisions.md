@@ -2,7 +2,7 @@
 
 [Trang đầu](../README.md) · [Đặc tả](product.md) · [Nguồn](sources.md)
 
-Ngày lập 21/12/2026. **Đã chốt** là yêu cầu trong answer.txt. **Đề xuất** là lựa chọn kỹ thuật cần kiểm chứng. Khi thay đổi, thêm mục mới ghi ngày, lý do và mã bị thay thế.
+Ngày lập 21/12/2026. **Đã chốt** là yêu cầu đã tổng hợp ở [đặc tả](product.md). **Đề xuất** là lựa chọn kỹ thuật cần kiểm chứng. Khi thay đổi, thêm mục mới ghi ngày, lý do và mã bị thay thế.
 
 ## ADR-01 · Đề ngẫu nhiên từ kho cá nhân — Đã chốt
 

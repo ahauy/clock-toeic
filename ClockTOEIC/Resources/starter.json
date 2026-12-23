@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "packID": "morning-starter",
+  "version": 1,
+  "title": "Khởi động · Office English",
+  "groups": [
+    {
+      "id": "g01",
+      "part": 5,
+      "questions": [
+        {
+          "id": "q01",
+          "prompt": "All visitors must _____ at the front desk.",
+          "choices": [
+            "register",
+            "registration",
+            "registered",
+            "registering"
+          ],
+          "answer": 0,
+          "explanationVi": "Sau động từ khuyết thiếu must dùng động từ nguyên mẫu register."
+        }
+      ]
+    },
+    {
+      "id": "g02",
+      "part": 5,
+      "questions": [
+        {
+          "id": "q02",
+          "prompt": "The workshop has been postponed _____ Friday.",
+          "choices": [
+            "among",
+            "until",
+            "during",
+            "between"
+          ],
+          "answer": 1,
+          "explanationVi": "Until chỉ mốc thời gian mà hội thảo được dời tới."
+        }
+      ]
+    },
+    {
+      "id": "g03",
+      "part": 5,
+      "questions": [
+        {
+          "id": "q03",
+          "prompt": "The shipping team checked each label _____.",
+          "choices": [
+            "care",
+            "careful",
+            "carefully",
+            "carefulness"
+          ],
+          "answer": 2,
+          "explanationVi": "Carefully là trạng từ bổ nghĩa cho hành động checked."
+        }
+      ]
+    },
+    {
+      "id": "g04",
+      "part": 5,
+      "questions": [
+        {
+          "id": "q04",
+          "prompt": "Please contact Ms. Lee if you have _____ questions.",
+          "choices": [
+            "each",
+            "much",
+            "another",
+            "any"
+          ],
+          "answer": 3,
+          "explanationVi": "Any đi với danh từ số nhiều questions trong mệnh đề điều kiện này."
+        }
+      ]
+    },
+    {
+      "id": "g05",
+      "part": 5,
+      "questions": [
+        {
+          "id": "q05",
+          "prompt": "The new printer is _____ than the old one.",
+          "choices": [
+            "fastest",
+            "faster",
+            "fast",
+            "as fast"
+          ],
+          "answer": 1,
+          "explanationVi": "Than báo hiệu so sánh hơn. Tính từ fast có dạng so sánh hơn là faster."
+        }
+      ]
+    },
+    {
+      "id": "g06",
+      "part": 5,
+      "questions": [
+        {
+          "id": "q06",
+          "prompt": "Our team will meet _____ Monday morning.",
+          "choices": [
+            "in",
+            "at",
+            "on",
+            "for"
+          ],
+          "answer": 2,
+          "explanationVi": "Dùng on trước một ngày cụ thể, kể cả khi có thêm morning."
+        }
+      ]
+    },
+    {
+      "id": "g07",
+      "part": 5,
+      "questions": [
+        {
+          "id": "q07",
+          "prompt": "The report was _____ by the finance team.",
+          "choices": [
+            "prepare",
+            "preparing",
+            "preparation",
+            "prepared"
+          ],
+          "answer": 3,
+          "explanationVi": "Cấu trúc bị động dùng was và quá khứ phân từ prepared."
+        }
+      ]
+    },
+    {
+      "id": "g08",
+      "part": 5,
+      "questions": [
+        {
+          "id": "q08",
+          "prompt": "Ms. Patel has worked here _____ 2019.",
+          "choices": [
+            "since",
+            "for",
+            "during",
+            "while"
+          ],
+          "answer": 0,
+          "explanationVi": "Since đứng trước mốc bắt đầu, còn for đi với khoảng thời gian."
+        }
+      ]
+    },
+    {
+      "id": "g09",
+      "part": 5,
+      "questions": [
+        {
+          "id": "q09",
+          "prompt": "Please _____ the invoice to this email.",
+          "choices": [
+            "attachment",
+            "attach",
+            "attached",
+            "attaching"
+          ],
+          "answer": 1,
+          "explanationVi": "Sau please trong câu yêu cầu dùng động từ nguyên mẫu."
+        }
+      ]
+    },
+    {
+      "id": "g10",
+      "part": 5,
+      "questions": [
+        {
+          "id": "q10",
+          "prompt": "Each of the meeting rooms _____ a projector.",
+          "choices": [
+            "have",
+            "are",
+            "has",
+            "having"
+          ],
+          "answer": 2,
+          "explanationVi": "Chủ ngữ chính Each là số ít nên dùng has."
+        }
+      ]
+    },
+    {
+      "id": "g11",
+      "part": 5,
+      "questions": [
+        {
+          "id": "q11",
+          "prompt": "Sales increased _____ the new store opened.",
+          "choices": [
+            "despite",
+            "during",
+            "because of",
+            "after"
+          ],
+          "answer": 3,
+          "explanationVi": "After có thể đứng trước mệnh đề có chủ ngữ và động từ."
+        }
+      ]
+    },
+    {
+      "id": "g12",
+      "part": 5,
+      "questions": [
+        {
+          "id": "q12",
+          "prompt": "All staff members are eligible _____ the discount.",
+          "choices": [
+            "for",
+            "by",
+            "as",
+            "until"
+          ],
+          "answer": 0,
+          "explanationVi": "Cụm be eligible for có nghĩa là đủ điều kiện hưởng."
+        }
+      ]
+    },
+    {
+      "id": "g13",
+      "part": 5,
+      "questions": [
+        {
+          "id": "q13",
+          "prompt": "The director asked us _____ the contract.",
+          "choices": [
+            "review",
+            "to review",
+            "reviewed",
+            "reviewing"
+          ],
+          "answer": 1,
+          "explanationVi": "Cấu trúc ask someone to do something."
+        }
+      ]
+    },
+    {
+      "id": "g14",
+      "part": 5,
+      "questions": [
+        {
+          "id": "q14",
+          "prompt": "The shipment arrived two days _____ than expected.",
+          "choices": [
+            "early",
+            "earliest",
+            "earlier",
+            "more early"
+          ],
+          "answer": 2,
+          "explanationVi": "Earlier là dạng so sánh hơn của early."
+        }
+      ]
+    },
+    {
+      "id": "g15",
+      "part": 5,
+      "questions": [
+        {
+          "id": "q15",
+          "prompt": "We need to find a _____ location for the workshop.",
+          "choices": [
+            "suitably",
+            "suitability",
+            "suit",
+            "suitable"
+          ],
+          "answer": 3,
+          "explanationVi": "Tính từ suitable bổ nghĩa cho danh từ location."
+        }
+      ]
+    }
+  ]
+}

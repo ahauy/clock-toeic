@@ -13,7 +13,7 @@
 | M4 · Tích hợp | SwiftUI, điều hướng từ intent, thông báo lỗi, hỗ trợ tiếp cận | Chạy lại toàn bộ QA với bản dựng tích hợp, U01–U02 đạt |
 | M5 · Dùng thử cá nhân | Ký lại, thử qua nhiều buổi sáng với chuông độc lập dự phòng | Lưu biên bản, không còn lỗi chặn sử dụng, biết cách phục hồi |
 
-Thứ tự trên ưu tiên kiểm chứng rủi ro. Chưa có mốc phát triển nào được xác nhận hoàn tất.
+Thứ tự trên ưu tiên kiểm chứng rủi ro. Xem [trạng thái triển khai và bằng chứng](status.md). Hướng dẫn tạo mới bên dưới chỉ dành cho trường hợp dựng lại. Dự án hiện có thể mở trực tiếp từ ClockTOEIC.xcodeproj.
 
 ## Thiết lập khi bắt đầu M0
 
@@ -42,6 +42,14 @@ xcodebuild test -project ClockTOEIC.xcodeproj -scheme ClockTOEIC -destination 'p
 Trên iPhone chọn đích thực trong Xcode, Product → Run để cài và Product → Test cho test target hỗ trợ máy thật. Kiểm tra lỗi bằng nhật ký cục bộ theo sessionID rút gọn, loại sự kiện, thời gian, trạng thái trước/sau, loại lịch và lỗi hệ thống. Không ghi nội dung bài, đường dẫn cá nhân hoặc thông tin đăng nhập.
 
 ## Ký lại và khôi phục
+
+Sau khi đăng nhập Xcode → Settings → Apple Accounts, mở khóa iPhone và giữ cáp kết nối. Tại thư mục gốc, thay hai tham số bằng Team ID gồm 10 ký tự và Identifier của iPhone trong Xcode → Window → Devices and Simulators. Script nhận UDID gồm 8 ký tự hex, một dấu gạch ngang và 16 ký tự hex.
+
+```bash
+bash scripts/install-iphone.sh TEAM_ID IPHONE_UDID
+```
+
+Lệnh cho phép Xcode đăng ký thiết bị và cập nhật hồ sơ ký, dựng bản Release, kiểm tra chữ ký, cài đè rồi mở ứng dụng. Team ID chỉ áp dụng cho lần chạy này. Nếu bước mở thất bại sau khi đã cài, kiểm tra thông báo trên iPhone và thử mở Clock TOEIC trực tiếp.
 
 [Apple xác nhận](https://developer.apple.com/help/account/basics/about-your-developer-account) provisioning profile của Personal Team hết hạn sau 7 ngày kể từ khi cấp. Offline là thuộc tính của ứng dụng sau cài đặt. Xcode có thể cần mạng khi cấp lại profile.
 

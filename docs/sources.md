@@ -22,4 +22,4 @@
 - [ETS · Listening and Reading](https://www.ets.org/toeic/about/listening-reading.html) và [đề minh họa ETS](https://www.jp.ets.org/pdfs/toeic/toeic-listening-reading-sample-test.pdf) dùng để đối chiếu 7 Part. Dữ liệu mẫu của dự án được tự soạn.
 - [JSON Schema Draft 2020-12](https://json-schema.org/draft/2020-12) quy định cú pháp schema. Tên trường, cách đánh chỉ số và đóng gói media là lựa chọn của dự án.
 
-Nguồn xác nhận tính năng là [answer.txt](../answer.txt). Các tài liệu ngoài chỉ giúp chọn cách triển khai. Không suy ra người dùng đã duyệt giá trị X, chính sách gia hạn hay lịch lặp từ ví dụ của Apple hoặc sản phẩm khác.
+Nguồn xác nhận tính năng là [bản tổng hợp 17 câu trả lời](product.md). Các tài liệu ngoài chỉ giúp chọn cách triển khai. Không suy ra người dùng đã duyệt giá trị X, chính sách gia hạn hay lịch lặp từ ví dụ của Apple hoặc sản phẩm khác.
