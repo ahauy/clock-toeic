@@ -2,9 +2,23 @@
 
 [Trang đầu](../README.md) · [Quy tắc P1–P6](product.md) · [Trạng thái](alarm.md)
 
+| Báo thức | Viết giờ | Làm thử |
+|---|---|---|
+| ![Đồng hồ và nút đặt báo thức](ui/Home.png) | ![Nhận diện bốn chữ số](ui/Handwriting.png) | ![Câu hỏi và đáp án](ui/Question.png) |
+
+[Đặt báo thức](ui/Editor.png) · [Kho câu hỏi](ui/Library.png)
+
 ## Điều hướng
 
-Đề xuất hai tab **Báo thức** và **Kho câu hỏi**. Nút thêm mở trình chỉnh sửa. Thử thách buổi sáng chiếm toàn màn hình, không phải một tab luyện tập. Mở ứng dụng khi có phiên đến giờ thì ưu tiên phục hồi phiên đó. Không hiển thị bước đăng nhập hay bài học buổi tối.
+Hai tab **Báo thức** và **Kho câu hỏi** dùng nền tối. Mặt đồng hồ hiển thị giờ reo gần nhất hoặc giờ hiện tại nếu chưa đặt. Chạm mặt đồng hồ để chỉnh nhanh, dùng nút **Đặt báo thức** phía dưới để thêm lịch. Khi có phiên đến giờ, ứng dụng ưu tiên phục hồi phiên đó. Màn làm bài dùng nền trắng, chữ đen, ngữ liệu và đáp án cuộn chung một trang.
+
+## Viết giờ
+
+Trong trình đặt báo thức, chọn **Viết giờ** và viết một chữ số vào mỗi ô theo định dạng 24 giờ, ví dụ `06:30`. Có thể vẽ nhiều nét, xóa từng ô hoặc xóa hết. Bộ nhận dạng so khớp hình dạng với các mẫu có sẵn trên máy. Nét vẽ chỉ tồn tại trong lúc mở bảng viết.
+
+Kiểm tra giờ nhận diện rồi nhấn **Dùng giờ này**. Nếu đọc sai, viết lại ô đó hoặc chỉnh bằng bộ chọn giờ. Chỉ nút **Lưu** ở trình đặt báo thức mới đăng ký lịch. Hủy bảng viết giữ nguyên giờ trước đó.
+
+## Các màn hình
 
 | Màn hình | Thứ tự thông tin | Hành động và phản hồi |
 |---|---|---|

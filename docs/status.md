@@ -15,9 +15,11 @@
 
 ## Kiểm tra ngày 23/12/2026
 
+Sau khi đổi [giao diện](ux.md) và thêm viết giờ, 27 kiểm thử macOS, 35 kiểm thử Swift Testing trên iOS và 3 ca XCUITest trên máy ảo đều đạt. Kiểm thử giao diện vẽ bốn nét dọc, xác nhận kết quả 11:11 và quay lại trình đặt giờ. Cần thử thêm nhiều kiểu chữ viết tay trên iPhone.
+
 - Xcode 26.6 ký bằng Personal Team. `devicectl` xác nhận Clock TOEIC 0.1.0 (1) trên iPhone 11 Pro, iOS 26.2.1. Hồ sơ ký khớp máy và ứng dụng, hết hạn lúc 10:33 ngày 30/12/2026 (giờ Việt Nam). Xem [lệnh cài lại](delivery.md#ký-lại-và-khôi-phục).
-- Lần mở đầu bị iOS từ chối vì lý do bảo mật. Chờ xác nhận tin cậy trên iPhone. Chưa kiểm chứng báo thức thật.
-- macOS đạt 25 kiểm thử. Trên trình mô phỏng iOS 26.5, 33 kiểm thử Swift Testing và 2 ca XCUITest đạt. Ca mới kiểm tra khôi phục lịch nhắc, tiến độ sau khi hết giờ, gia hạn và bỏ qua sự kiện Dừng cũ.
+- Đã cài đè bản giao diện mới và xác nhận ứng dụng chạy trên iPhone 11 Pro. Chưa kiểm chứng báo thức thật.
+- Trước khi đổi giao diện, macOS đạt 25 kiểm thử. Trên trình mô phỏng iOS 26.5, 33 kiểm thử Swift Testing và 2 ca XCUITest đạt. Ca mới kiểm tra khôi phục lịch nhắc, tiến độ sau khi hết giờ, gia hạn và bỏ qua sự kiện Dừng cũ.
 
 ## Kiểm tra ngày 21/12/2026
 

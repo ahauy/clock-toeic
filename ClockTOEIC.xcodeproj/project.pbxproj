@@ -14,14 +14,17 @@
 		386E7EB92AC8FFB439F9BBAE /* CoordinatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B05C6ED51FBCEBCA5B91001 /* CoordinatorTests.swift */; };
 		44A362C791BB8AE0DFC8E1E1 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9EA0EC6A448549812BFEE82 /* LibraryView.swift */; };
 		4879FF70D621E3F45078A17D /* LibraryImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBF0903678135CD9D31FCD65 /* LibraryImporter.swift */; };
+		5107624A92A94DA3AF1E58C1 /* WriteTime.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4D3240A1F6669F441B09EA3 /* WriteTime.swift */; };
 		66D9DE03352DCEACA086CFF5 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B03D5DA3131E41ACC7F99399 /* Assets.xcassets */; };
 		712B5235F750209E88F478E7 /* WakeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76600C492A49C4C9B749C35D /* WakeTests.swift */; };
+		787C9FDCA47114D509C0AA9B /* TimeInkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AD9284FD6C9D30CE89EB7E1 /* TimeInkTests.swift */; };
 		796F316CE034C274506D3101 /* AlarmBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53B91AD198C93C5CEA01102D /* AlarmBridge.swift */; };
 		7D73D42F3FBD23E19D4072A8 /* FlowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 627A51847262704B35B78ACF /* FlowTests.swift */; };
 		83CA71941E9D5471AFB2C846 /* SessionStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 132DF457BE7816C8EFED5C6F /* SessionStorage.swift */; };
 		A0919B8579F5E058A6D56115 /* ChallengeScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAF77464D4E51232D1338C2B /* ChallengeScreen.swift */; };
 		AB6D45BE7EA1D6F81B6F5F89 /* BankError.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDF4F5482C7209962EEDC718 /* BankError.swift */; };
 		AD45771BB36A13AC3A93F662 /* LibraryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F493B4CA469123D71E0B3D5F /* LibraryTests.swift */; };
+		B8843212220B0F171A60049D /* TimeInk.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABF86806BA0C692C9298BFAD /* TimeInk.swift */; };
 		C4F6734C74578520168E390B /* WakeSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = D691062143BA14A2AB79D62F /* WakeSession.swift */; };
 		C820F78D502EB808778D4582 /* BankModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BD7A297DCD435A5DBE230F4 /* BankModels.swift */; };
 		C83B6FB3BEEC6538EF2415E6 /* BankTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02172472FD25B098F70F799B /* BankTests.swift */; };
@@ -53,6 +56,7 @@
 		3AC797FC67D58144DBED6B20 /* ClockTOEICApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockTOEICApp.swift; sourceTree = "<group>"; };
 		410297EB9E6DAB8BB15EA107 /* BankValidator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BankValidator.swift; sourceTree = "<group>"; };
 		4721E37B16143F339BEE8399 /* starter.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = starter.json; sourceTree = "<group>"; };
+		4AD9284FD6C9D30CE89EB7E1 /* TimeInkTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeInkTests.swift; sourceTree = "<group>"; };
 		53B91AD198C93C5CEA01102D /* AlarmBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmBridge.swift; sourceTree = "<group>"; };
 		5B05C6ED51FBCEBCA5B91001 /* CoordinatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoordinatorTests.swift; sourceTree = "<group>"; };
 		624F18794DF5445EA9AEF45E /* ClockTOEICUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ClockTOEICUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -61,11 +65,13 @@
 		76600C492A49C4C9B749C35D /* WakeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WakeTests.swift; sourceTree = "<group>"; };
 		7BD7A297DCD435A5DBE230F4 /* BankModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BankModels.swift; sourceTree = "<group>"; };
 		A064E319FBCFCD8E4D3066F0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		ABF86806BA0C692C9298BFAD /* TimeInk.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeInk.swift; sourceTree = "<group>"; };
 		AF8467AB3B1A0A07D576FB80 /* ClockTOEICTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ClockTOEICTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		B03D5DA3131E41ACC7F99399 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		C6E27322E5773A22AE86A026 /* ClockTOEIC.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ClockTOEIC.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		CBF0903678135CD9D31FCD65 /* LibraryImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryImporter.swift; sourceTree = "<group>"; };
 		D305C4AC1039E23144590A62 /* BankEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BankEngine.swift; sourceTree = "<group>"; };
+		D4D3240A1F6669F441B09EA3 /* WriteTime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WriteTime.swift; sourceTree = "<group>"; };
 		D691062143BA14A2AB79D62F /* WakeSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WakeSession.swift; sourceTree = "<group>"; };
 		DB284B206247EA5C95896874 /* LibraryModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryModels.swift; sourceTree = "<group>"; };
 		E9EA0EC6A448549812BFEE82 /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
@@ -123,6 +129,7 @@
 			isa = PBXGroup;
 			children = (
 				132DF457BE7816C8EFED5C6F /* SessionStorage.swift */,
+				ABF86806BA0C692C9298BFAD /* TimeInk.swift */,
 				D691062143BA14A2AB79D62F /* WakeSession.swift */,
 			);
 			path = Core;
@@ -162,6 +169,7 @@
 				02172472FD25B098F70F799B /* BankTests.swift */,
 				5B05C6ED51FBCEBCA5B91001 /* CoordinatorTests.swift */,
 				F493B4CA469123D71E0B3D5F /* LibraryTests.swift */,
+				4AD9284FD6C9D30CE89EB7E1 /* TimeInkTests.swift */,
 				76600C492A49C4C9B749C35D /* WakeTests.swift */,
 			);
 			path = ClockTOEICTests;
@@ -175,6 +183,7 @@
 				3AC797FC67D58144DBED6B20 /* ClockTOEICApp.swift */,
 				A064E319FBCFCD8E4D3066F0 /* Info.plist */,
 				FA45CC17003C388DD7AB6C0C /* WakeStore.swift */,
+				D4D3240A1F6669F441B09EA3 /* WriteTime.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -298,6 +307,7 @@
 				C83B6FB3BEEC6538EF2415E6 /* BankTests.swift in Sources */,
 				386E7EB92AC8FFB439F9BBAE /* CoordinatorTests.swift in Sources */,
 				AD45771BB36A13AC3A93F662 /* LibraryTests.swift in Sources */,
+				787C9FDCA47114D509C0AA9B /* TimeInkTests.swift in Sources */,
 				712B5235F750209E88F478E7 /* WakeTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -326,8 +336,10 @@
 				19B5549C565C6625DCF512D3 /* LibraryStore.swift in Sources */,
 				44A362C791BB8AE0DFC8E1E1 /* LibraryView.swift in Sources */,
 				83CA71941E9D5471AFB2C846 /* SessionStorage.swift in Sources */,
+				B8843212220B0F171A60049D /* TimeInk.swift in Sources */,
 				C4F6734C74578520168E390B /* WakeSession.swift in Sources */,
 				2137CAC2AA3BA8E0D3E43D14 /* WakeStore.swift in Sources */,
+				5107624A92A94DA3AF1E58C1 /* WriteTime.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

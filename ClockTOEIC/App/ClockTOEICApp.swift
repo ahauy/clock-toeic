@@ -9,7 +9,8 @@ struct ClockTOEICApp: App {
     var body: some Scene {
         WindowGroup {
             RootView(store: store)
-                .tint(Color.brand)
+                .preferredColorScheme(.dark)
+                .tint(.primary)
                 .task {
                     for await alarms in AlarmBridge.manager.alarmUpdates {
                         store.reconcile(alarms)
@@ -20,10 +21,6 @@ struct ClockTOEICApp: App {
                 }
         }
     }
-}
-
-extension Color {
-    static let brand = Color(red: 0.02, green: 0.55, blue: 0.52)
 }
 
 struct RootView: View {
@@ -50,6 +47,8 @@ struct RootView: View {
             if let id = store.presented {
                 ChallengeScreen(store: store, id: id)
                     .id(id)
+                    .preferredColorScheme(.light)
+                    .tint(.black)
                     .interactiveDismissDisabled()
                     .wakeErrors(store)
             }
@@ -81,48 +80,66 @@ private struct AlarmList: View {
     let store: WakeStore
     @Binding var edit: WakeSession?
     @State private var deletion: WakeSession?
-    private var next: WakeSession? { store.sessions.first(where: \.enabled) }
+    private var next: WakeSession? {
+        store.sessions.filter { $0.enabled && $0.registration != nil }
+            .min { ($0.registration?.fireAt ?? .distantFuture) < ($1.registration?.fireAt ?? .distantFuture) }
+    }
 
     var body: some View {
         NavigationStack {
             List {
                 Section {
-                    MorningCard(next: next) { store.preview() }
-                        .listRowInsets(EdgeInsets())
-                        .listRowBackground(Color.clear)
-                }
-                if store.sessions.isEmpty {
-                    Section {
-                        Button(action: add) {
-                            Label("Đặt báo thức đầu tiên", systemImage: "plus.circle.fill")
-                                .font(.headline)
-                                .frame(maxWidth: .infinity, minHeight: 44)
-                        }
-                    } footer: {
-                        Text("Chọn 5, 10 hoặc 15 câu. Trả lời đúng từng câu để hoàn thành nhiệm vụ buổi sáng.")
+                    Button {
+                        if let next {
+                            if next.scheduledAt <= .now { Task { await store.activate() } }
+                            else { edit = next }
+                        } else { add() }
+                    } label: {
+                        WakeDial(alarm: next)
                     }
-                } else {
+                    .buttonStyle(.plain)
+                    .accessibilityHint(next == nil ? "Đặt báo thức" : "Mở báo thức")
+                    .listRowInsets(EdgeInsets())
+                    .listRowBackground(Color.clear)
+                }
+                if !store.sessions.isEmpty {
                     Section("Lịch báo thức") {
                         ForEach(store.sessions) { item in
                             alarmRow(item)
                                 .swipeActions {
-                                    Button("Xóa", systemImage: "trash", role: .destructive) { deletion = item }
+                                    Button("Xóa", systemImage: "trash") { deletion = item }
+                                        .tint(.gray)
                                 }
                         }
                     }
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background(.black)
             .navigationTitle("Báo thức")
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
-                    Button("Thêm báo thức", systemImage: "plus", action: add)
-                        .accessibilityIdentifier("addAlarm")
+                    Button("Thử 5 câu", systemImage: "play.fill") { store.preview() }
+                        .labelStyle(.titleAndIcon)
+                        .font(.subheadline.weight(.medium))
+                        .accessibilityIdentifier("preview")
                 }
+            }
+            .safeAreaInset(edge: .bottom) {
+                Button(action: add) {
+                    Label("Đặt báo thức", systemImage: "plus")
+                        .font(.headline).frame(maxWidth: .infinity, minHeight: 56)
+                        .foregroundStyle(.black).background(.white, in: .capsule)
+                }
+                .padding(.horizontal, 24).padding(.vertical, 12)
+                .background(.black)
+                .accessibilityIdentifier("addAlarm")
             }
             .confirmationDialog("Xóa báo thức và dừng mọi lượt nhắc của phiên này?",
                                 isPresented: Binding(get: { deletion != nil }, set: { if !$0 { deletion = nil } }),
                                 titleVisibility: .visible, presenting: deletion) { item in
-                Button("Xóa báo thức", role: .destructive) { store.delete(item.id) }
+                Button("Xóa báo thức") { store.delete(item.id) }
             }
         }
     }
@@ -152,12 +169,12 @@ private struct AlarmList: View {
                     if on {
                         Task { _ = await store.save(WakeSession(id: item.id, at: nextTime(item.scheduledAt), count: item.count, seconds: item.seconds)) }
                     } else { store.finish(item.id, disable: true) }
-                })).labelsHidden().disabled(store.saving || due || problem)
+                })).tint(.gray).labelsHidden().disabled(store.saving || due || problem)
             }
             if problem {
                 Button("Chưa đặt được chuông · Thử lại", systemImage: "exclamationmark.triangle") {
                     Task { await store.repair(item) }
-                }.buttonStyle(.borderless).tint(.orange)
+                }.buttonStyle(.borderless).tint(.white)
             }
             if due {
                 Button("Mở thử thách") { Task { await store.activate() } }.buttonStyle(.bordered)
@@ -184,43 +201,74 @@ private struct AlarmList: View {
     }
 }
 
-private struct MorningCard: View {
-    let next: WakeSession?
-    let preview: () -> Void
+private struct WakeDial: View {
+    let alarm: WakeSession?
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Label("LẦN REO TIẾP THEO", systemImage: "sunrise.fill")
-                .font(.caption.bold()).tracking(1.1).foregroundStyle(.mint)
-            if let date = next?.registration?.fireAt {
-                Text(date, format: .dateTime.hour().minute()).font(.system(.largeTitle, design: .rounded, weight: .semibold))
-                Text(date, style: .relative).font(.subheadline)
-            } else {
-                Text("Chưa đặt giờ").font(.title.bold())
-                Text("Thử một lượt trước khi đặt chuông.").font(.subheadline)
-            }
-            Button(action: preview) {
-                Label("Thử 5 câu", systemImage: "play.fill").font(.subheadline.bold())
-                    .padding(.horizontal, 6).frame(minHeight: 32)
-            }
-            .buttonStyle(.borderedProminent).tint(.white.opacity(0.17))
-            .accessibilityIdentifier("preview")
-        }
-        .foregroundStyle(.white)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(22)
-        .background {
-            ZStack(alignment: .bottomTrailing) {
-                LinearGradient(colors: [Color(red: 0.04, green: 0.14, blue: 0.21), Color(red: 0.03, green: 0.37, blue: 0.39)],
-                               startPoint: .topLeading, endPoint: .bottomTrailing)
+        TimelineView(.everyMinute) { context in
+            let scheduled = alarm?.registration?.fireAt
+            let time = scheduled ?? context.date
+            VStack(spacing: 24) {
                 ZStack {
-                    ForEach(0..<4) { i in
-                        Circle().stroke(.mint.opacity(0.18), lineWidth: 1).frame(width: CGFloat(104 + i * 38))
+                    DialMarks(minute: Calendar.current.component(.minute, from: time))
+                        .accessibilityHidden(true)
+                    VStack(spacing: 12) {
+                        Image(systemName: scheduled == nil ? "clock" : "alarm.fill")
+                            .font(.title2).accessibilityHidden(true)
+                        Text(scheduled == nil ? "BÂY GIỜ" : "LẦN REO TIẾP THEO")
+                            .font(.caption.bold()).tracking(1.5).foregroundStyle(.secondary)
+                        Text(time.clockDigits)
+                            .font(.system(size: 86, weight: .medium, design: .rounded))
+                            .monospacedDigit().tracking(-3).minimumScaleFactor(0.4).lineLimit(1)
+                            .accessibilityLabel(time.formatted(date: .omitted, time: .shortened))
+                        Text(time, format: .dateTime.weekday(.wide).day().month(.wide))
+                            .font(.subheadline).foregroundStyle(.secondary)
                     }
-                    Circle().fill(.linearGradient(colors: [.yellow, .orange], startPoint: .top, endPoint: .bottom))
-                        .frame(width: 86)
-                }.frame(width: 105, height: 85).offset(x: 2, y: 25)
+                    .padding(.horizontal, 42)
+                }
+                .aspectRatio(1, contentMode: .fit)
+                .frame(maxWidth: 370)
+                if let scheduled {
+                    if scheduled > context.date {
+                        HStack(spacing: 5) {
+                            Text("Còn")
+                            Text(scheduled, style: .relative)
+                            Image(systemName: "pencil")
+                        }
+                    } else { Text("Mở thử thách") }
+                } else {
+                    Text("Chưa có báo thức").foregroundStyle(.secondary)
+                }
             }
-        }.clipShape(.rect(cornerRadius: 26))
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 18)
+            .contentShape(.rect)
+            .accessibilityElement(children: .combine)
+        }
+    }
+}
+
+private struct DialMarks: View {
+    let minute: Int
+
+    var body: some View {
+        Canvas { context, size in
+            let radius = min(size.width, size.height) / 2
+            context.translateBy(x: size.width / 2, y: size.height / 2)
+            for index in 0..<60 {
+                let major = index.isMultiple(of: 5)
+                let length: CGFloat = major ? 15 : 7
+                let width: CGFloat = major ? 2.5 : 1.5
+                let mark = CGRect(x: -width / 2, y: 9 - radius, width: width, height: length)
+                context.fill(Path(roundedRect: mark, cornerRadius: width / 2),
+                             with: .color(.white.opacity(major ? 0.86 : 0.34)))
+                if index == minute {
+                    context.fill(Path(ellipseIn: CGRect(x: -4, y: 27 - radius, width: 8, height: 8)),
+                                 with: .color(.white))
+                }
+                context.rotate(by: .degrees(6))
+            }
+        }
     }
 }
 
@@ -232,6 +280,7 @@ private struct AlarmEditor: View {
     @State private var count: Int
     @State private var seconds: String
     @State private var customized: Bool
+    @State private var writing = false
 
     init(store: WakeStore, initial: WakeSession) {
         self.store = store
@@ -247,6 +296,9 @@ private struct AlarmEditor: View {
             Form {
                 DatePicker("Giờ reo", selection: $time, displayedComponents: .hourAndMinute)
                     .datePickerStyle(.wheel).labelsHidden().frame(maxWidth: .infinity)
+                Button("Viết giờ", systemImage: "pencil.and.scribble") { writing = true }
+                    .accessibilityIdentifier("writeTime")
+                    .sheet(isPresented: $writing) { WriteTime(time: $time) }
                 Section("Thử thách") {
                     Picker("Số câu", selection: $count) {
                         ForEach(WakeSession.sizes, id: \.self) { n in Text("\(n) câu").tag(n) }

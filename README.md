@@ -1,6 +1,6 @@
 # Clock TOEIC · Báo thức cho iPhone
 
-**Bản thử v0.1 · iOS 26.2+ · Chờ nghiệm thu trên iPhone thật.** [Ảnh giao diện](docs/home-simulator.png) · [Kết quả kiểm thử](docs/status.md)
+**Bản thử v0.1 · iOS 26.2+ · Chờ nghiệm thu trên iPhone thật.** [Ảnh giao diện](docs/ux.md) · [Kết quả kiểm thử](docs/status.md)
 
 Mỗi lần thức dậy, người dùng làm đúng 5, 10 hoặc 15 câu lấy ngẫu nhiên từ kho cá nhân. Câu sai trở lại cuối hàng. Buổi tối có thể thêm dữ liệu, không cần chuẩn bị đề cho sáng hôm sau. Ứng dụng được thiết kế để chạy hoàn toàn offline trên iPhone 11 Pro, iOS 26.2.1.
 
@@ -20,7 +20,7 @@ Mỗi lần thức dậy, người dùng làm đúng 5, 10 hoặc 15 câu lấy 
 ## Chạy thử
 
 1. Mở [ClockTOEIC.xcodeproj](ClockTOEIC.xcodeproj) trong Xcode 26. Chọn scheme ClockTOEIC, chọn simulator iOS 26.2 trở lên và nhấn Run. Không cần đăng nhập để thử trên simulator.
-2. Nhấn **Thử 5 câu**. Kho cài sẵn gồm 15 câu Part 5 tự soạn. Phiên thử không tạo báo thức. Chọn dấu cộng để đặt một báo thức thật sau khi đã thử.
+2. Nhấn **Thử 5 câu**. Kho cài sẵn gồm 15 câu Part 5 tự soạn. Phiên thử không tạo báo thức. Để đặt chuông, chọn **Đặt báo thức**, cuộn chọn giờ hoặc chọn **Viết giờ**. Viết bốn chữ số theo giờ 24 giờ, kiểm tra kết quả, nhấn **Dùng giờ này** rồi **Lưu**.
 3. Muốn dùng cả 7 Part, chuyển thư mục [SevenParts](Samples/SevenParts) sang Tệp trên iPhone, giữ nguyên các thư mục con. Vào Kho câu hỏi, chọn nhập **thư mục**. Bộ này có 10 câu, một hình đồng hồ và 4 đoạn nghe tổng hợp bằng giọng tiếng Anh trên macOS. Đây là nội dung minh họa tự soạn.
 4. Trên iPhone thật, chọn Personal Team của bạn trong Signing & Capabilities, bật Developer Mode và chạy theo [hướng dẫn](docs/delivery.md). Xác nhận chuông và lượt nhắc bằng [biên bản](docs/device-run.md). Dùng báo thức độc lập trong khi kiểm chứng.
 
